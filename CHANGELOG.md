@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.6.1 - 2026-12-07
+
+### Improved
+
+- Panel footers now stay inside each panel instead of being pinned to the viewport bottom.
+- The tools rail now stays on the right at all breakpoints, keeps icon access on small screens, and scales its logo to fit.
+- Color card interactions in Pick are more consistent: the full foreground/background cards are clickable, icon controls have clearer hover/press states, and Ctrl+Shift+S focuses the swap button.
+- Harmony controls now use a matching label/value style for brightness, and Harmony contrast callouts use clearer text with larger swatch chips.
+- Pick live preview text was simplified, fixed to explicit 24px/16px sizes, and streamlined for readability.
+
+### Changed
+
+- Harmony contrast section labels now say “With my foreground/background”.
+- The Harmony help sentence now says “Import a palette to save it.”
+- The eyedropper icon now uses the new target design.
+- Localization strings were updated across all supported languages for Harmony and Pick text updates.
+
+### Windows release
+
+- Microsoft Store MSIX package version 1.6.1.0.
+
 ## 1.6.0 - 2026-11-16
 
 ### Improved
