@@ -61,6 +61,7 @@ Magnifier if the lens cannot start.
 | Ctrl+Shift+M | Open the My Colors panel |
 | Ctrl+Shift+F | Select the foreground color |
 | Ctrl+Shift+B | Select the background color |
+| Ctrl+Shift+S | Focus the swap foreground/background button |
 
 ## Run the interface
 
