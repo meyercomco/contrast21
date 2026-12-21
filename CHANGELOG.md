@@ -1,5 +1,29 @@
 # Changelog
 
+## Unreleased
+
+## 1.7.0 - 2026-12-21
+
+### Improved
+
+- Contrast21 opens with a compact Picker. The desktop window expands and contracts as tools open and close, keeping the navigation rail on the right.
+- The Picker shows a larger contrast ratio, labeled color swatches, and separate edit, copy, sample, and swap controls.
+- Three localized sentences describe all five WCAG contrast checks for the current pair. Pass and fail decisions still use the unrounded ratio.
+- Harmony, Grid, My Colors, and Settings use panel-specific widths. Grid ratings no longer cover ratios, and instructions use the full panel width.
+
+### Accessibility
+
+- The Windows eyedropper moves one screen pixel per arrow-key step. Enter or Space captures the color, Escape cancels, and focus returns to the initiating control.
+- The eyedropper announces the sampled color after the pointer settles.
+
+### Developer tooling
+
+- Added native Windows MSIX packaging and VS Code tasks while preserving the WSL workflow.
+
+### Windows release
+
+- Microsoft Store MSIX package version 1.7.0.0.
+
 ## 1.6.1 - 2026-12-07
 
 ### Improved
