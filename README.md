@@ -161,6 +161,17 @@ existing PowerShell packager. It writes the MSIX and sideload support files to
 `releases/msix/<version>.0/`. VS Code also provides these commands through
 **Terminal → Run Task**.
 
+After any Windows packaging run (local or CI), keep the generated files in this
+repository so they are not stranded on the Windows machine:
+
+- Keep `releases/msix/<version>.0/` with `Contrast21_windows_x64.msix`,
+  `Contrast21_sideload.cer`, `Install-Contrast21.cmd`, `README.txt`,
+  `release.json`, and `SHA256SUMS.txt`.
+- Refresh `build/windows/contrast21-color-checker.exe` and
+  `build/windows/WebView2Loader.dll` from the same build.
+- Commit those outputs with the version/tag change so the latest releasable
+  package always exists in-repo.
+
 For a local build from Ubuntu/WSL, install Rust and MinGW, then run:
 
 ```bash
@@ -198,8 +209,9 @@ Tags and GitHub Releases do not update Partner Center.
    not `1.4.1.1`.
 2. Commit and push to `main`, then push a matching tag such as `v1.4.2`. Do not
    move an existing tag.
-3. After the tagged Windows MSIX build succeeds, download
-   `Contrast21_windows_x64.msix` from the artifact or GitHub Release.
+3. After the tagged Windows MSIX build succeeds, capture its output in this
+   repository (`releases/msix/<version>.0/` and `build/windows/`), then use
+   that `Contrast21_windows_x64.msix` for submission.
 4. In Partner Center, upload that MSIX. Confirm the version is the
    `package.json` version plus `.0`, declare capabilities including
    `runFullTrust`, and submit.
