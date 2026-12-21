@@ -17,6 +17,11 @@ Saved colors stay on your device. No account is required.
 Built with React and Tauri, it runs as a browser interface or a desktop app.
 Your saved colors stay on your device; no account or server is required.
 
+The desktop app starts with the Picker and a right-hand tool rail. Open tools
+to expand the window, or close them to return to the Picker. Snapped and
+maximized windows keep their size. When tools do not fit side by side, scroll
+down or use the rail to bring an off-screen tool into view.
+
 ## Import My Colors
 
 In **My Colors**, enter one `color name: #hex` per line, then select **Import**:
@@ -49,7 +54,8 @@ That shortcut focuses the grid first, so it works when focus is on another contr
 The refinement sliders change by one step with the arrow keys.
 
 The Windows app draws a circular magnification lens around the pointer while
-sampling. Click to select a color or right-click to cancel. Close Windows
+sampling. Move one screen pixel at a time with the arrow keys. Click or press
+Enter or Space to select a color; right-click or press Escape to cancel. Close Windows
 Magnifier if the lens cannot start.
 
 | Shortcut | Action |
@@ -135,6 +141,23 @@ section. Pushed `v*` tags also publish a GitHub Release when the tagged commit i
 in `main` history and its version matches the app. A tagged release then runs the
 [public sync workflow](./.github/workflows/public-sync.yml), which copies the
 public documentation and tags to the public repository.
+
+For native Windows development, install Node.js 22.20 or newer, Rust with the
+`x86_64-pc-windows-msvc` target, Visual Studio Build Tools with the **Desktop
+development with C++** workload and a Windows 10/11 SDK, and the Microsoft Edge
+WebView2 Runtime. From the repository root, run `npm ci` once, then use:
+
+```powershell
+npm run tauri -- dev
+npm test
+npm run build
+npm run package:msix:windows
+```
+
+The Windows packaging command builds the MSVC executable and then uses the
+existing PowerShell packager. It writes the MSIX and sideload support files to
+`releases/msix/<version>.0/`. VS Code also provides these commands through
+**Terminal → Run Task**.
 
 For a local build from Ubuntu/WSL, install Rust and MinGW, then run:
 
