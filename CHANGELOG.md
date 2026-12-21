@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 2.2.0 - 2026-12-21
+
+### Improved
+
+- The compact Windows layout follows Microsoft’s Fluent Design System. Pick stays open, Preview has an eye icon, and the three-dot Settings panel is now the only place to change theme and language.
+- Both color swatches now offer Pick, Copy, then Tune. Pick also shares Undo and Redo history with My Colors.
+- Apply AA and AAA contrast fixes from Pick or Preview. Accessibility results now describe the requirements for each color pair in all ten languages.
+- Grid removes the stray crosses and shows 50% thicker foreground bands. Harmony palettes expand independently, with a single heading and a separator below each open group.
+
+### Windows release
+
+- Windows MSIX package version 2.2.0.0.
+
 ## 1.7.0 - 2026-12-21
 
 ### Improved
