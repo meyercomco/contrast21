@@ -17,8 +17,10 @@ Saved colors stay on your device. No account is required.
 Built with React and Tauri, it runs as a browser interface or a desktop app.
 Your saved colors stay on your device; no account or server is required.
 
-The desktop app starts with the Picker and a right-hand tool rail. Open tools
-to expand the window, or close them to return to the Picker. Snapped and
+The desktop app starts with **Pick** and a right-hand tool rail. Use **Preview**
+to see sample text, or **Settings** to change the application theme and language.
+Pick and Preview both offer contrast fixes. Pick and My Colors share the same
+Undo and Redo history. Open tools to expand the window, or close them to return to Pick. Snapped and
 maximized windows keep their size. When tools do not fit side by side, scroll
 down or use the rail to bring an off-screen tool into view.
 
@@ -60,7 +62,7 @@ Magnifier if the lens cannot start.
 
 | Shortcut | Action |
 | --- | --- |
-| Ctrl+Shift+P | Open the Pick panel and focus the start of Live preview |
+| Ctrl+Shift+P | Open the Preview panel and focus the start of Live preview |
 | Ctrl+Shift+H | Open the Harmony panel |
 | Ctrl+Shift+G | Open the Grid panel and focus its current-pair cell |
 | Ctrl+Shift+Arrow | In the Grid panel, focus the grid, move one cell that way, and preview it |
