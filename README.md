@@ -56,7 +56,8 @@ That shortcut focuses the grid first, so it works when focus is on another contr
 The refinement sliders change by one step with the arrow keys.
 
 The Windows app draws a circular magnification lens around the pointer while
-sampling. Move one screen pixel at a time with the arrow keys. Click or press
+sampling. Hold **Shift** to slow mouse movement to 75% speed. Move one screen
+pixel with the arrow keys or 25 pixels with **Ctrl+Shift+Arrow**. Click or press
 Enter or Space to select a color; right-click or press Escape to cancel. Close Windows
 Magnifier if the lens cannot start.
 
