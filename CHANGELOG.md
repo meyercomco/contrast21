@@ -2,13 +2,29 @@
 
 ## Unreleased
 
+### Improved
+
+- The Windows eyedropper lens moves more smoothly.
+- Hold Shift for slower mouse movement, or use Ctrl+Shift+Arrow for 25-pixel steps.
+
+### Fixed
+
+- The WCAG help link now opens from the Windows app.
+- Panel shortcuts focus the panel title when opened and the sidebar button when closed.
+
+### Documentation
+
+- Added Windows build and testing guidance.
+
 ## 2.2.1 - 2026-12-22
 
 ### Accessibility
 
-- Show keyboard shortcuts on the tool rail and let panel shortcuts open or close their panels. Ctrl+Shift+K focuses Pick; Ctrl+Shift+1, 2, and 3 toggle the Harmony color groups.
-- Keep Collapse All available in compact mode and show a failure icon for the AAA portion of mixed contrast results.
-- Add localized keyboard and panel help and WCAG guidance to Settings.
+- Hold Ctrl to see sidebar shortcuts. Use them to open and close panels.
+- Use Ctrl+Shift+K for Pick and Ctrl+Shift+1, 2, or 3 for Harmony groups.
+- Collapse All stays visible, even when every panel is closed.
+- A red X marks contrast results that pass AA but not AAA.
+- Settings includes translated help and a link to WCAG guidance.
 
 ### Windows release
 
@@ -18,32 +34,36 @@
 
 ### Improved
 
-- The compact Windows layout follows Microsoft’s Fluent Design System. Pick stays open, Preview has an eye icon, and the three-dot Settings panel is now the only place to change theme and language.
-- Both color swatches now offer Pick, Copy, then Tune. Pick also shares Undo and Redo history with My Colors.
-- Apply AA and AAA contrast fixes from Pick or Preview. Accessibility results now describe the requirements for each color pair in all ten languages.
-- Grid removes the stray crosses and shows 50% thicker foreground bands. Harmony palettes expand independently, with a single heading and a separator below each open group.
+- Pick stays open, and Preview has its own panel.
+- Change theme and language in Settings.
+- Pick and Preview offer AA and AAA contrast fixes.
+- Pick and My Colors share Undo and Redo.
+- Harmony color groups open and close independently.
+- Grid and contrast results are easier to read in all ten languages.
+- Updated Windows Store screenshots.
 
 ### Windows release
 
-- Windows MSIX package version 2.2.0.0.
+- Windows MSIX package version 2.2.0.0 and release files.
 
 ## 1.7.0 - 2026-12-21
 
 ### Improved
 
-- Contrast21 opens with a compact Picker. The desktop window expands and contracts as tools open and close, keeping the navigation rail on the right.
-- The Picker shows a larger contrast ratio, labeled color swatches, and separate edit, copy, sample, and swap controls.
-- Three localized sentences describe all five WCAG contrast checks for the current pair. Pass and fail decisions still use the unrounded ratio.
-- Harmony, Grid, My Colors, and Settings use panel-specific widths. Grid ratings no longer cover ratios, and instructions use the full panel width.
+- The Windows app starts compact and resizes as panels open and close.
+- Pick has a larger contrast ratio and clearer color controls.
+- Translated results describe all five contrast checks.
+- Panels have their own widths and clearer help text.
 
 ### Accessibility
 
-- The Windows eyedropper moves one screen pixel per arrow-key step. Enter or Space captures the color, Escape cancels, and focus returns to the initiating control.
-- The eyedropper announces the sampled color after the pointer settles.
+- Move the Windows eyedropper one pixel at a time with the arrow keys.
+- Enter or Space selects a color; Escape cancels. Focus returns to the starting control.
+- The eyedropper announces the sampled color.
 
 ### Developer tooling
 
-- Added native Windows MSIX packaging and VS Code tasks while preserving the WSL workflow.
+- Added Windows MSIX builds and VS Code tasks.
 
 ### Windows release
 
@@ -53,18 +73,17 @@
 
 ### Improved
 
-- Panel footers now stay inside each panel instead of being pinned to the viewport bottom.
-- The tools rail now stays on the right at all breakpoints, keeps icon access on small screens, and scales its logo to fit.
-- Color card interactions in Pick are more consistent: the full foreground/background cards are clickable, icon controls have clearer hover/press states, and Ctrl+Shift+S focuses the swap button.
-- Harmony controls now use a matching label/value style for brightness, and Harmony contrast callouts use clearer text with larger swatch chips.
-- Pick live preview text was simplified, fixed to explicit 24px/16px sizes, and streamlined for readability.
+- Help text stays inside its panel.
+- The sidebar stays on the right, even on small screens.
+- Color cards are easier to select, and Ctrl+Shift+S focuses Swap.
+- Harmony controls and contrast messages are clearer.
+- Preview text uses fixed, readable sizes.
 
 ### Changed
 
-- Harmony contrast section labels now say “With my foreground/background”.
-- The Harmony help sentence now says “Import a palette to save it.”
-- The eyedropper icon now uses the new target design.
-- Localization strings were updated across all supported languages for Harmony and Pick text updates.
+- Harmony headings and help text are clearer.
+- The eyedropper has a new icon.
+- Updated translations for Harmony and Pick.
 
 ### Windows release
 
@@ -79,6 +98,7 @@
 - Harmony regeneration moves the wheel selection by 8–15% of a turn and preserves locked colors.
 - Harmony palette tooltips are shorter, selected swatches have a subtler border, and English panel help explains palette selection and importing.
 - Keyboard navigation, focus indicators, dialog handling, and screen reader feedback are more accessible.
+- Updated screenshots.
 
 ### Changed
 
