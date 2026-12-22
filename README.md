@@ -62,11 +62,14 @@ Magnifier if the lens cannot start.
 
 | Shortcut | Action |
 | --- | --- |
-| Ctrl+Shift+P | Open the Preview panel and focus the start of Live preview |
-| Ctrl+Shift+H | Open the Harmony panel |
-| Ctrl+Shift+G | Open the Grid panel and focus its current-pair cell |
+| Ctrl+Shift+K | Focus Pick's foreground color |
+| Ctrl+Shift+P | Toggle Preview; focus the start of Live preview when opened |
+| Ctrl+Shift+H | Toggle Harmony |
+| Ctrl+Shift+G | Toggle Grid; focus its current-pair cell when opened |
 | Ctrl+Shift+Arrow | In the Grid panel, focus the grid, move one cell that way, and preview it |
-| Ctrl+Shift+M | Open the My Colors panel |
+| Ctrl+Shift+M | Toggle My Colors |
+| Ctrl+Shift+A | Toggle Settings |
+| Ctrl+Shift+1, 2, or 3 | Toggle the corresponding Harmony color group while Harmony is open |
 | Ctrl+Shift+F | Select the foreground color |
 | Ctrl+Shift+B | Select the background color |
 | Ctrl+Shift+S | Focus the swap foreground/background button |
@@ -116,7 +119,7 @@ Users can change the language in the selector in the tab rail.
 To add a language:
 
 1. Copy `src/locales/en.json` to `src/locales/<code>.json` and translate every value. Keep
-   the keys, `{{placeholders}}`, and `<kbd>` tags unchanged. Plural groups use CLDR
+   the keys, `{{placeholders}}`, and markup tags such as `<kbd>`, `<fail/>`, and `<wcag>` unchanged. Plural groups use CLDR
    categories for that language (check them with `new Intl.PluralRules('<code>').resolvedOptions().pluralCategories`).
 2. Import it into `dictionaries` in `src/i18n/languages.ts`. Native language names come
    from `Intl.DisplayNames`; i18next handles regional matching and text direction.
