@@ -47,6 +47,8 @@ Press **Ctrl+Shift** with that key to use it. Shortcuts are off while the
 eyedropper is active. While the color refinement panel is open, Tab stays inside
 it until you close it with Escape or click outside it. Only the foreground and
 background shortcuts work at that time.
+Panel shortcuts focus the panel heading when opening and the corresponding rail
+button when closing. Tab and Shift+Tab continue through the normal focus order.
 
 In the Grid panel and the color refinement panel's web colors, the arrow keys
 move between swatches, Home and End jump to the start or end of a row, and
@@ -64,9 +66,9 @@ Magnifier if the lens cannot start.
 | Shortcut | Action |
 | --- | --- |
 | Ctrl+Shift+K | Focus Pick's foreground color |
-| Ctrl+Shift+P | Toggle Preview; focus the start of Live preview when opened |
+| Ctrl+Shift+P | Toggle Preview |
 | Ctrl+Shift+H | Toggle Harmony |
-| Ctrl+Shift+G | Toggle Grid; focus its current-pair cell when opened |
+| Ctrl+Shift+G | Toggle Grid |
 | Ctrl+Shift+Arrow | In the Grid panel, focus the grid, move one cell that way, and preview it |
 | Ctrl+Shift+M | Toggle My Colors |
 | Ctrl+Shift+A | Toggle Settings |
