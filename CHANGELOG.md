@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 2.2.1 - 2026-12-22
+
+### Accessibility
+
+- Show keyboard shortcuts on the tool rail and let panel shortcuts open or close their panels. Ctrl+Shift+K focuses Pick; Ctrl+Shift+1, 2, and 3 toggle the Harmony color groups.
+- Keep Collapse All available in compact mode and show a failure icon for the AAA portion of mixed contrast results.
+- Add localized keyboard and panel help and WCAG guidance to Settings.
+
+### Windows release
+
+- Windows MSIX package version 2.2.1.0.
+
 ## 2.2.0 - 2026-12-21
 
 ### Improved
