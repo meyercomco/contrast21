@@ -11,6 +11,7 @@
 
 - The WCAG help link now opens from the Windows app.
 - Panel shortcuts focus the panel title when opened and the sidebar button when closed.
+- The blue dot in the sidebar now marks only the focused panel, not every open panel.
 
 ### Documentation
 
