@@ -138,7 +138,13 @@ npm run build
 
 The output is in `dist/`. Use `npm run preview` to try the built interface locally.
 
-**Windows MSIX**
+### Windows MSIX
+
+**GitHub builds the app on Windows. Use the Windows lab to test the exact
+package you plan to submit to the Microsoft Store.** The Windows Server 2022
+runner compiles the x64 app with MSVC, packages and signs the MSIX, and checks
+the result. The Ubuntu release job downloads those files and publishes them
+unchanged to [GitHub Releases](https://github.com/sodacrackers/Contrast21/releases).
 
 The [Windows MSIX workflow](./.github/workflows/msix-latest.yml) builds on pushes
 to `main`. Download **Contrast21-msix** from a successful run's **Artifacts**
@@ -146,6 +152,12 @@ section. Pushed `v*` tags also publish a GitHub Release when the tagged commit i
 in `main` history and its version matches the app. A tagged release then runs the
 [public sync workflow](./.github/workflows/public-sync.yml), which copies the
 public documentation and tags to the public repository.
+
+A tag starts a fresh build, even if you already tested the same commit on
+`main`. Publication is automatic. A GitHub Release can appear before lab
+testing, and **Latest** does not indicate Store approval.
+
+#### Optional local builds
 
 For native Windows development, install Node.js 22.20 or newer, Rust with the
 `x86_64-pc-windows-msvc` target, Visual Studio Build Tools with the **Desktop
@@ -164,16 +176,9 @@ existing PowerShell packager. It writes the MSIX and sideload support files to
 `releases/msix/<version>.0/`. VS Code also provides these commands through
 **Terminal → Run Task**.
 
-After any Windows packaging run (local or CI), keep the generated files in this
-repository so they are not stranded on the Windows machine:
-
-- Keep `releases/msix/<version>.0/` with `Contrast21_windows_x64.msix`,
-  `Contrast21_sideload.cer`, `Install-Contrast21.cmd`, `README.txt`,
-  `release.json`, and `SHA256SUMS.txt`.
-- Refresh `build/windows/contrast21-color-checker.exe` and
-  `build/windows/WebView2Loader.dll` from the same build.
-- Commit those outputs with the version/tag change so the latest releasable
-  package always exists in-repo.
+Keep local builds for development and troubleshooting. Signing can change the
+file hash even when the source matches. Release downloads come from GitHub
+Releases, so there is no need to commit generated binaries to Git.
 
 For a local build from Ubuntu/WSL, install Rust and MinGW, then run:
 
@@ -212,15 +217,32 @@ Tags and GitHub Releases do not update Partner Center.
    not `1.4.1.1`.
 2. Commit and push to `main`, then push a matching tag such as `v1.4.2`. Do not
    move an existing tag.
-3. After the tagged Windows MSIX build succeeds, capture its output in this
-   repository (`releases/msix/<version>.0/` and `build/windows/`), then use
-   that `Contrast21_windows_x64.msix` for submission.
-4. In Partner Center, upload that MSIX. Confirm the version is the
-   `package.json` version plus `.0`, declare capabilities including
-   `runFullTrust`, and submit.
+3. On the Windows lab machine, open the GitHub Release for that exact tag.
+   Download `Contrast21_windows_x64.msix`, `Contrast21_sideload.cer`,
+   `Install-Contrast21.cmd` and `SHA256SUMS.txt` into one folder.
+4. In that folder, run the following in PowerShell and compare the hash with
+   the MSIX entry in `SHA256SUMS.txt`. Stop if they differ.
 
-Do not upload the `.cer`, installer script, or artifact ZIP. Rebuilding or
-renaming the same version does not replace a published package.
+   ```powershell
+   Get-FileHash .\Contrast21_windows_x64.msix -Algorithm SHA256
+   ```
+
+5. Run `Install-Contrast21.cmd` on the lab machine. Check installation,
+   launch, colour sampling across monitors and display scales, contrast
+   results, keyboard navigation and accessibility. Test upgrades and
+   uninstall where applicable. Record the tag, SHA-256 and test result.
+6. If testing fails, hold the Store submission. Fix the issue, bump the
+   version and repeat with a new tag. If testing passes, upload **only the
+   tested MSIX** to Partner Center. Skip the ZIP, certificate and script.
+   Use the saved file or verify a fresh download against the recorded hash.
+   Rebuilding would require another test.
+7. Confirm the Store version matches the app version plus `.0`, declare
+   capabilities including `runFullTrust`, and submit.
+
+**Proposed release process.** To require lab approval before GitHub publication,
+the workflow would need to save a release candidate, wait for approval and
+publish the same tested files without rebuilding. Today the manual check
+takes place before Store submission.
 
 **Linux desktop**
 
