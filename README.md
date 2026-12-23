@@ -205,6 +205,16 @@ always `Contrast21_windows_x64.msix`. The Actions download is
 `Contrast21-msix.zip`. Sideload builds include a self-signed
 `Contrast21_sideload.cer`. Extract the files together and run
 `Install-Contrast21.cmd`. Microsoft Edge WebView2 must already be installed.
+
+For Explorer installs on the lab PC, verify the certificate thumbprint against
+the local build output, then install `Contrast21_sideload.cer` once in **Local
+Machine > Trusted People** (administrator required). Double-click the MSIX to
+install or update to a higher version. Local builds under the same Windows
+profile reuse a non-exportable signing key in `Cert:\CurrentUser\My` for the
+same publisher. Trust the new certificate after expiry (three years), key
+removal or a change of build profile. Old releases and GitHub Actions builds
+have separate certificates. Packaging never changes machine trust.
+
 The Store re-signs accepted packages, so no CA certificate is needed for
 submission.
 
