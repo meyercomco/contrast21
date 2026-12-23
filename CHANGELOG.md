@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.4.1 - 2026-12-23
+
+### Accessibility
+
+- Screen readers announce foreground and background color changes, including settled adjustments and changes made from any panel.
+- Clipboard feedback is announced consistently from Pick, Harmony, and My Colors, including repeated copies. Announcements are localized in all supported languages.
+
 ## 2.4.0 - 2026-12-23
 
 ### Improved
