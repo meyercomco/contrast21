@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.4.0 - 2026-12-23
+
+### Improved
+
+- Harmony starts on the picker background. Use Angle and Spread to move the generated colors, or Recenter on either picker color without changing the pair.
+- Both contrast palettes count the original pair as their first swatch and show its actual contrast. AA/AAA snapping applies only to alternatives.
+- Updated the Microsoft Store screenshot guide with sample colors and capture instructions.
+
+### Fixed
+
+- When no color can meet the selected contrast target, Harmony shows the wheel colors and their actual contrast instead of repeating black or white.
+
 ## 2.3.0 - 2026-12-23
 
 ### Added
