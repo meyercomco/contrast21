@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 2.2.2 - 2026-12-22
 
 ### Improved
 
+- Refreshed panel help and sample text in all supported languages.
 - The Windows eyedropper lens moves more smoothly.
 - Hold Shift for slower mouse movement, or use Ctrl+Shift+Arrow for 25-pixel steps.
 
@@ -16,6 +17,10 @@
 ### Documentation
 
 - Added Windows build and testing guidance.
+
+### Windows release
+
+- Windows MSIX package version 2.2.2.0.
 
 ## 2.2.1 - 2026-12-22
 
