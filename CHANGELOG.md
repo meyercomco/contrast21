@@ -1,12 +1,20 @@
 # Changelog
 
-## Unreleased
+## 2.3.0 - 2026-12-23
+
+### Added
+
+- Contrast21 reopens the panels you left open, in the same order, and restores the window size.
 
 ### Improved
+
+- My Colors hides imported group titles, places each copy button beside its colors, and adds space around group dividers.
 
 - Settings and Help now includes keyboard and mouse tips for the Pick panel in all supported languages.
 
 ### Fixed
+
+- Ctrl+Shift+Arrow moves the Grid preview one step in the chosen direction.
 
 - Clicking text or empty space in a panel now moves the blue sidebar dot to that panel.
 
