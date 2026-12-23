@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Improved
+
+- Settings and Help now includes keyboard and mouse tips for the Pick panel in all supported languages.
+
+### Fixed
+
+- Clicking text or empty space in a panel now moves the blue sidebar dot to that panel.
+
 ## 2.2.2 - 2026-12-22
 
 ### Improved
