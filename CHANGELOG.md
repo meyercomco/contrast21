@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 2.5.0 - 2026-12-23
+
+### Improved
+
+- Pick now names the color and contrast target in snap suggestions. Web colors is now called Color presets, and Preview uses a new sample sentence in all ten languages.
+- The English window title matches the Microsoft Store listing.
 
 ### Build and documentation
 
