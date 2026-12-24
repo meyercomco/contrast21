@@ -50,7 +50,7 @@ background shortcuts work at that time.
 Panel shortcuts focus the panel heading when opening and the corresponding rail
 button when closing. Tab and Shift+Tab continue through the normal focus order.
 
-In the Grid panel and the color refinement panel's web colors, the arrow keys
+In the Grid panel and the color refinement panel's color presets, the arrow keys
 move between swatches, Home and End jump to the start or end of a row, and
 Ctrl+Home or Ctrl+End jump to the first or last swatch. In the Grid panel,
 Ctrl+Shift with an arrow also moves one cell in that direction and previews it.
