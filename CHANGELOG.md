@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Build and documentation
+
+- Local web and Windows builds now write to `build/web/` and `build/msix/`. Run `npm run clean` to remove the entire `build/` folder, including staged screenshots, without clearing Rust caches.
+- Removed old MSIX packages from version control and simplified the Windows, Ubuntu and Microsoft Store submission instructions.
+
 ## 2.4.1 - 2026-12-23
 
 ### Accessibility
