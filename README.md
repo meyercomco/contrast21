@@ -1,6 +1,6 @@
 # Contrast 21 - Accessibility Color Contrast Helper
 
-Contrast21 helps you explore color combinations and create palettes that meet AA or AAA contrast requirements, with tools to sample screen colors, refine foreground and background pairs, pin palettes to your brand foreground or background, and check their WCAG contrast ratios.
+Contrast21 helps you explore color combinations and create palettes that meet AA or AAA contrast requirements, with tools to sample screen colors, refine foreground and background pairs, pin palettes to your brand color, and check their WCAG contrast ratios.
 
 - Generate palettes using a color wheel various harmony algorithms.
 - Preview palette colors against your preferred foreground or background as you work.
@@ -77,23 +77,6 @@ Magnifier if the lens cannot start.
 | Ctrl+Shift+B | Select the background color |
 | Ctrl+Shift+S | Focus the swap foreground/background button |
 
-## Run the interface
-
-Use Node.js 22.20 or newer. With [nvm](https://github.com/nvm-sh/nvm), use the
-project's pinned version:
-
-```bash
-nvm install
-nvm use
-npm ci
-npm run dev
-```
-
-Open http://127.0.0.1:1420. Run `npm test` to check the tests.
-
-For the desktop app, install the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)
-and run `npm run tauri -- dev`.
-
 ## Languages
 
 The interface supports English, Spanish, French, German, Brazilian Portuguese,
@@ -133,137 +116,68 @@ storage keys, or color data.
 
 ## Build
 
-**Browser interface**
+
+### To run the interface
+
+Use Node.js 22.20 or newer. With [nvm](https://github.com/nvm-sh/nvm), use the
+project's pinned version:
 
 ```bash
-npm run build
+nvm install
+nvm use
+npm ci
+npm run dev
 ```
 
-The output is in `dist/`. Use `npm run preview` to try the built interface locally.
+Open http://127.0.0.1:1420. Run `npm test` to check the tests.
 
-### Windows MSIX
+For the desktop app, install the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)
+and run `npm run tauri -- dev`.
 
-**GitHub builds the app on Windows. Use the Windows lab to test the exact
-package you plan to submit to the Microsoft Store.** The Windows Server 2022
-runner compiles the x64 app with MSVC, packages and signs the MSIX, and checks
-the result. The Ubuntu release job downloads those files and publishes them
-unchanged to [GitHub Releases](https://github.com/sodacrackers/Contrast21/releases).
+### Windows
 
-The [Windows MSIX workflow](./.github/workflows/msix-latest.yml) builds on pushes
-to `main`. Download **Contrast21-msix** from a successful run's **Artifacts**
-section. Pushed `v*` tags also publish a GitHub Release when the tagged commit is
-in `main` history and its version matches the app. A tagged release then runs the
-[public sync workflow](./.github/workflows/public-sync.yml), which copies the
-public documentation and tags to the public repository.
+Install Node.js 22.20 or newer, Rust (MSVC), WebView2 and Visual Studio Build Tools
+with **Desktop development with C++** and a Windows SDK. Open PowerShell in the
+repository root. The MSIX command builds the web interface automatically.
 
-A tag starts a fresh build, even if you already tested the same commit on
-`main`. Publication is automatic. A GitHub Release can appear before lab
-testing, and **Latest** does not indicate Store approval.
+- **Install dependencies:** `npm ci`
+- **Build and sign the Windows app:** `npm run package:msix:windows` writes the installer and support files to `build/msix/`.
+- **Preview the web interface only:** Run `npm run build`, then `npm run preview` and open the URL it prints.
+- **Clean up:** `npm run clean` deletes the entire `build/` folder, including screenshots.
 
-#### Optional local builds
+### Ubuntu
 
-For native Windows development, install Node.js 22.20 or newer, Rust with the
-`x86_64-pc-windows-msvc` target, Visual Studio Build Tools with the **Desktop
-development with C++** workload and a Windows 10/11 SDK, and the Microsoft Edge
-WebView2 Runtime. From the repository root, run `npm ci` once, then use:
+Install Node.js 22.20 or newer, Rust and the [Tauri prerequisites for Linux](https://v2.tauri.app/start/prerequisites/#linux).
+Open a terminal in the repository root and choose the package you need.
 
-```powershell
-npm run tauri -- dev
-npm test
-npm run build
-npm run package:msix:windows
-```
+- **Install dependencies:** `npm ci`
+- **Build the Debian package:** `npm run tauri -- build --config src-tauri/tauri.linux.conf.json` writes the `.deb` to `src-tauri/target/release/bundle/deb/`.
+- **Build a Windows package from WSL:** With MinGW and Windows PowerShell available, `npm run package:msix` writes the MSIX to `build/msix/`.
 
-The Windows packaging command builds the MSVC executable and then uses the
-existing PowerShell packager. It writes the MSIX and sideload support files to
-`releases/msix/<version>.0/`. VS Code also provides these commands through
-**Terminal → Run Task**.
+## Submit a Microsoft Store update
 
-Keep local builds for development and troubleshooting. Signing can change the
-file hash even when the source matches. Release downloads come from GitHub
-Releases, so there is no need to commit generated binaries to Git.
-
-For a local build from Ubuntu/WSL, install Rust and MinGW, then run:
-
-```bash
-npm run package:msix
-```
-
-The script builds the Windows EXE and WebView2 loader, then packages them. It
-needs Windows PowerShell through WSL. It uses the version in `package.json`.
-
-The Store version is always `major.minor.patch.0`. The last `.0` is required by
-Partner Center. It is not another patch. `1.4.1` in `package.json` is already
-the patch, and the package is `1.4.1.0`, written to `releases/msix/1.4.1.0/`.
-If that package needs a fix, the Store does not expect `1.4.1.1`. Partner Center
-rejects a non-zero fourth number, and the packaging script refuses it. Raise the
-patch instead: `1.4.2` is packaged as `1.4.2.0`.
-
-Packages use the Store identity in [identity.json](./identity.json). Local output
-is `releases/msix/<version>.0/`; CI writes `releases/msix/latest/`. The file is
-always `Contrast21_windows_x64.msix`. The Actions download is
-`Contrast21-msix.zip`. Sideload builds include a self-signed
-`Contrast21_sideload.cer`. Extract the files together and run
-`Install-Contrast21.cmd`. Microsoft Edge WebView2 must already be installed.
-
-For Explorer installs on the lab PC, verify the certificate thumbprint against
-the local build output, then install `Contrast21_sideload.cer` once in **Local
-Machine > Trusted People** (administrator required). Double-click the MSIX to
-install or update to a higher version. Local builds under the same Windows
-profile reuse a non-exportable signing key in `Cert:\CurrentUser\My` for the
-same publisher. Trust the new certificate after expiry (three years), key
-removal or a change of build profile. Old releases and GitHub Actions builds
-have separate certificates. Packaging never changes machine trust.
-
-The Store re-signs accepted packages, so no CA certificate is needed for
-submission.
-
-### Update the Microsoft Store listing
-
-Tags and GitHub Releases do not update Partner Center.
-
-1. Raise the patch version, for example `1.4.1` to `1.4.2`.
-   Keep `major.minor.patch`. `npm version 1.4.2 --no-git-tag-version` updates
-   `package.json` and `package-lock.json`. Also update the app crate version in
-   `src-tauri/Cargo.toml` and `src-tauri/Cargo.lock`. Tauri reads the package version. The Store
-   version is that value plus `.0`, so the package after `1.4.1.0` is `1.4.2.0`,
-   not `1.4.1.1`.
-2. Commit and push to `main`, then push a matching tag such as `v1.4.2`. Do not
-   move an existing tag.
-3. On the Windows lab machine, open the GitHub Release for that exact tag.
-   Download `Contrast21_windows_x64.msix`, `Contrast21_sideload.cer`,
-   `Install-Contrast21.cmd` and `SHA256SUMS.txt` into one folder.
-4. In that folder, run the following in PowerShell and compare the hash with
-   the MSIX entry in `SHA256SUMS.txt`. Stop if they differ.
+1. **Publish a GitHub release.** Bump the patch version in the npm and Rust
+   manifests and lockfiles. Push the commit to `main`, then push a new matching
+   `v<major>.<minor>.<patch>` tag. GitHub Actions builds and publishes the release.
+2. **Download the release on Windows.** From that tag's [GitHub Release](https://github.com/sodacrackers/Contrast21/releases),
+   save the MSIX, certificate, install script and `SHA256SUMS.txt` together in a new folder.
+3. **Verify and test.** Open PowerShell in that folder. These commands run
+   the installer only if the MSIX checksum matches:
 
    ```powershell
-   Get-FileHash .\Contrast21_windows_x64.msix -Algorithm SHA256
+   $msix = 'Contrast21_windows_x64.msix'
+   $hash = (Get-FileHash $msix -Algorithm SHA256 -ErrorAction Stop).Hash
+   if ((Get-Content .\SHA256SUMS.txt) -contains "$hash  $msix") {
+       .\Install-Contrast21.cmd
+   } else {
+       throw 'MSIX checksum mismatch. Do not install.'
+   }
    ```
 
-5. Run `Install-Contrast21.cmd` on the lab machine. Check installation,
-   launch, colour sampling across monitors and display scales, contrast
-   results, keyboard navigation and accessibility. Test upgrades and
-   uninstall where applicable. Record the tag, SHA-256 and test result.
-6. If testing fails, hold the Store submission. Fix the issue, bump the
-   version and repeat with a new tag. If testing passes, upload **only the
-   tested MSIX** to Partner Center. Skip the ZIP, certificate and script.
-   Use the saved file or verify a fresh download against the recorded hash.
-   Rebuilding would require another test.
-7. Confirm the Store version matches the app version plus `.0`, declare
-   capabilities including `runFullTrust`, and submit.
+   Check launch, color sampling, contrast results and keyboard accessibility.
+   Record the tag, hash and result. If a test fails, fix it and start again with a new version.
 
-**Proposed release process.** To require lab approval before GitHub publication,
-the workflow would need to save a release candidate, wait for approval and
-publish the same tested files without rebuilding. Today the manual check
-takes place before Store submission.
-
-**Linux desktop**
-
-With Rust and the Tauri system dependencies installed:
-
-```bash
-npm run tauri -- build --config src-tauri/tauri.linux.conf.json
-```
-
-The Debian package is written under `src-tauri/target/release/bundle/deb/`.
-
+4. **Submit in Partner Center.** Upload **only the MSIX you tested**. Confirm
+   the version ends in `.0`, review capabilities including `runFullTrust`,
+   update the [listing text](./LISTINGS.md) and [screenshots](./SCREENSHOTS.md)
+   as needed, then submit.
