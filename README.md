@@ -1,4 +1,4 @@
-# Contrast21 - Accessible Color Checker
+# Contrast 21 - Accessibility Color Contrast Helper
 
 Contrast21 helps you explore color combinations and create palettes that meet AA or AAA contrast requirements, with tools to sample screen colors, refine foreground and background pairs, pin palettes to your brand foreground or background, and check their WCAG contrast ratios.
 
