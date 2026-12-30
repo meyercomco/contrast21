@@ -2,6 +2,55 @@
 
 Contrast21 helps you explore color combinations and create palettes that meet AA or AAA contrast requirements, with tools to sample screen colors, refine foreground and background pairs, pin palettes to your brand color, and check their WCAG contrast ratios.
 
+## Windows quick start (PowerShell)
+
+Install Node.js **22.20 or newer**. Open PowerShell in the folder containing
+`package.json`. Run this once after cloning, or if `vite` is not recognized:
+
+```powershell
+npm.cmd ci --include=dev
+```
+
+### Preview in a browser
+
+```powershell
+npm.cmd run dev
+```
+
+Open <http://127.0.0.1:1420>. Press **Ctrl+C** to stop. `npm.cmd` runs the
+same commands as `npm` without requiring PowerShell to run `npm.ps1`.
+
+### Preview the Windows app (including the magnifying eyedropper)
+
+For desktop preview and MSIX packaging, install [Rust via rustup (MSVC), WebView2
+and Visual Studio Build Tools](https://v2.tauri.app/start/prerequisites/) with
+**Desktop development with C++** and a Windows SDK. Stop the browser preview
+first: Tauri starts its own dev server on port 1420.
+
+```powershell
+npm.cmd run tauri -- dev
+```
+
+### Build a signed Windows MSIX
+
+```powershell
+npm.cmd run package:msix:windows
+```
+
+This builds the web interface and desktop app, then writes
+`build\msix\Contrast21_windows_x64.msix` and its support files.
+
+### Build and preview the production web interface
+
+```powershell
+npm.cmd run build
+npm.cmd run preview
+```
+
+Open the URL printed by the preview server.
+
+## Features
+
 - Generate palettes using a color wheel various harmony algorithms.
 - Preview palette colors against your preferred foreground or background as you work.
 - Optionally explore palette colors with snapping to WCAG AA or AAA contrast thresholds.
@@ -58,7 +107,10 @@ That shortcut focuses the grid first, so it works when focus is on another contr
 The refinement sliders change by one step with the arrow keys.
 
 The Windows app draws a circular magnification lens around the pointer while
-sampling. Hold **Shift** to slow mouse movement to 75% speed. Move one screen
+sampling. Below the hex code, the live contrast ratio compares the sampled
+color with the unchanged color. The split square shows foreground on the
+upper left and background on the lower right.
+Hold **Shift** to slow mouse movement to 75% speed. Move one screen
 pixel with the arrow keys or 25 pixels with **Ctrl+Shift+Arrow**. Click or press
 Enter or Space to select a color; right-click or press Escape to cancel. Close Windows
 Magnifier if the lens cannot start.
@@ -98,54 +150,12 @@ authoritative source. Each other language has one JSON file in `src/locales/`, w
 same nested keys.
 
 Language choice resolves in this order: a saved explicit selection, then the first
-supported entry in the system or browser languages (regional variants match their base
-language, so `es-MX` uses Spanish and `pt-PT` uses Brazilian Portuguese), then English.
-Users can change the language in the selector in the tab rail.
-
-To add a language:
-
-1. Copy `src/locales/en.json` to `src/locales/<code>.json` and translate every value. Keep
-   the keys, `{{placeholders}}`, and markup tags such as `<kbd>`, `<fail/>`, and `<wcag>` unchanged. Plural groups use CLDR
-   categories for that language (check them with `new Intl.PluralRules('<code>').resolvedOptions().pluralCategories`).
-2. Import it into `dictionaries` in `src/i18n/languages.ts`. Native language names come
-   from `Intl.DisplayNames`; i18next handles regional matching and text direction.
-3. Run `npm test`. Locale tests check key parity, placeholders, and all required plural forms.
+supported entry in the system or browser languages (regional variants match their base language, so `es-MX` uses Spanish and `pt-PT` uses Brazilian Portuguese), then English. Users can change the language in the selector in the tab rail.
 
 Keep translation keys stable and do not put translated text in internal identifiers,
 storage keys, or color data.
 
-## Build
-
-
-### To run the interface
-
-Use Node.js 22.20 or newer. With [nvm](https://github.com/nvm-sh/nvm), use the
-project's pinned version:
-
-```bash
-nvm install
-nvm use
-npm ci
-npm run dev
-```
-
-Open http://127.0.0.1:1420. Run `npm test` to check the tests.
-
-For the desktop app, install the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)
-and run `npm run tauri -- dev`.
-
-### Windows
-
-Install Node.js 22.20 or newer, Rust (MSVC), WebView2 and Visual Studio Build Tools
-with **Desktop development with C++** and a Windows SDK. Open PowerShell in the
-repository root. The MSIX command builds the web interface automatically.
-
-- **Install dependencies:** `npm ci`
-- **Build and sign the Windows app:** `npm run package:msix:windows` writes the installer and support files to `build/msix/`.
-- **Preview the web interface only:** Run `npm run build`, then `npm run preview` and open the URL it prints.
-- **Clean up:** `npm run clean` deletes the entire `build/` folder, including screenshots.
-
-### Ubuntu
+## Ubuntu
 
 Install Node.js 22.20 or newer, Rust and the [Tauri prerequisites for Linux](https://v2.tauri.app/start/prerequisites/#linux).
 Open a terminal in the repository root and choose the package you need.
