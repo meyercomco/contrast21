@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.5.1 - 2026-12-29
+
+### Added
+
+- The Windows eyedropper now shows live contrast below the hex code. A diagonally split swatch previews the sampled color against the unchanged color, with foreground on the upper left and background on the lower right.
+
+### Improved
+
+- The eyedropper labels have less rounded corners, and both color swatches have slightly rounded corners.
+- Pick, Copy, and Tune no longer show hover tips in the foreground and background panels. Their localized screen reader labels remain available.
+- In My Colors, each imported collection's copy button stays beside its last swatch, even when the row wraps.
+
+### Build and documentation
+
+- Added PowerShell quick-start commands for browser and Windows previews, production web builds, and signed MSIX packages.
+
 ## 2.5.0 - 2026-12-23
 
 ### Improved
