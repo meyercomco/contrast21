@@ -112,7 +112,11 @@ color with the unchanged color. The split square shows foreground on the
 upper left and background on the lower right.
 Hold **Shift** to slow mouse movement to 75% speed. Move one screen
 pixel with the arrow keys or 25 pixels with **Ctrl+Shift+Arrow**. Click or press
-Enter or Space to select a color; right-click or press Escape to cancel. Close Windows
+Enter or Space to select a color; right-click or press Escape to cancel.
+For a screen reader preview, press **F2** while sampling on Windows. This reports
+the provisional color and contrast without selecting it. Pointer movement alone
+does not announce colors. Selection reports the committed hex and contrast ratio.
+Close Windows
 Magnifier if the lens cannot start.
 
 | Shortcut | Action |
