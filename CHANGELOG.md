@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Improved
+
+- Made panel titles reachable with **Tab**, followed by the panel’s Close button.
+- Made the live sample and WCAG results in Preview separate Tab stops so screen readers can read each block in full. The Accessibility summary in Pick also uses a single Tab stop.
+- Updated **Ctrl+Shift+K** and the Pick button to focus the Pick heading and current contrast ratio together.
+
+### Fixed
+
+- Opening a panel with the mouse or a keyboard shortcut now moves focus to its title.
+
 ## 2.5.2 - 2026-12-30
 
 ### Improved
