@@ -1,12 +1,13 @@
 # Changelog
 
-## Unreleased
+## 2.5.3 - 2026-12-31
 
 ### Improved
 
 - Made panel titles reachable with **Tab**, followed by the panel’s Close button.
 - Made the live sample and WCAG results in Preview separate Tab stops so screen readers can read each block in full. The Accessibility summary in Pick also uses a single Tab stop.
 - Updated **Ctrl+Shift+K** and the Pick button to focus the Pick heading and current contrast ratio together.
+- Clarified how to import hex colors in My Colors and cleaned up imported color names.
 
 ### Fixed
 
