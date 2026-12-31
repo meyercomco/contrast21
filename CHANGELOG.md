@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.5.2 - 2026-12-30
+
+### Improved
+
+- Arranged color presets in rainbow order, with shades from dark to light and neutrals last.
+- Reduced repetitive screen reader announcements while navigating tools and adjusting colors.
+- Announced sampling start and cancellation, plus the selected hex code and contrast ratio.
+- Added **F2** on Windows to hear the color under the eyedropper without selecting it.
+- Refreshed Store screenshots in all ten languages, including a 200% view of the Windows eyedropper.
+
+### Fixed
+
+- Kept keyboard focus on the eyedropper when sampling ends.
+- Fixed six-digit hex entry so the tuner no longer expands the first three digits as you type.
+
 ## 2.5.1 - 2026-12-29
 
 ### Added
