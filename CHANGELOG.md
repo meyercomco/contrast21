@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **Ctrl+Shift+K** now announces Pick and the current contrast ratio even when the heading already has focus.
+- English color pick announcements now give the foreground or background, the hex code, “selected,” and the contrast ratio in that order.
+- **Ctrl+Shift+Arrow** moves one cell at a time from the Grid center without changing the colors. The green outline follows focus.
+
 ## 2.5.3 - 2026-12-31
 
 ### Improved
