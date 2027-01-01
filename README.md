@@ -121,6 +121,8 @@ Magnifier if the lens cannot start.
 
 | Shortcut | Action |
 | --- | --- |
+| Ctrl+Shift+Plus / Ctrl+Shift+Minus | Enlarge or shrink text, icons, and controls in 10% steps (80%–200%). The app remembers the size. |
+| Ctrl+Shift+0 | Reset interface size to 100% |
 | Ctrl+Shift+K | Focus Pick's foreground color |
 | Ctrl+Shift+P | Toggle Preview |
 | Ctrl+Shift+H | Toggle Harmony |
