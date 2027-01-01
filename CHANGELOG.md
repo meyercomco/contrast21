@@ -1,18 +1,20 @@
 # Changelog
 
-## Unreleased
+## 2.6.0 - 2027-01-01
 
 ### Improved
 
 - Use **Ctrl+Shift+Plus** and **Ctrl+Shift+Minus** to resize text, icons, and controls from 80% to 200%. Contrast 21 remembers the size. Press **Ctrl+Shift+0** to reset it to 100%.
 - The color tuner opens closer to Pick when panels are side by side. It stays centered when Pick is the only panel or panels are stacked.
+- Simplified the eyedropper and Harmony instructions in all ten languages.
 
 ### Fixed
 
 - Holding **Shift** while using the Windows eyedropper now slows mouse movement to 75% of normal speed.
 - **Ctrl+Shift+K** now announces Pick and the current contrast ratio even when the heading already has focus.
 - English color pick announcements now give the foreground or background, the hex code, “selected,” and the contrast ratio in that order.
-- **Ctrl+Shift+Arrow** moves one cell at a time from the Grid center without changing the colors. The green outline follows focus.
+- With Grid open, **Ctrl+Shift+Arrow** now previews the tile next to the center in the chosen direction, even when focus is outside the grid. Each press updates the preview without moving focus.
+- Arrow keys now move focus between Grid tiles without changing the selected color. A single rounded green border follows the focused tile or the center copy icon.
 
 ## 2.5.3 - 2026-12-31
 
