@@ -2,8 +2,14 @@
 
 ## Unreleased
 
+### Improved
+
+- Use **Ctrl+Shift+Plus** and **Ctrl+Shift+Minus** to resize text, icons, and controls from 80% to 200%. Contrast 21 remembers the size. Press **Ctrl+Shift+0** to reset it to 100%.
+- The color tuner opens closer to Pick when panels are side by side. It stays centered when Pick is the only panel or panels are stacked.
+
 ### Fixed
 
+- Holding **Shift** while using the Windows eyedropper now slows mouse movement to 75% of normal speed.
 - **Ctrl+Shift+K** now announces Pick and the current contrast ratio even when the heading already has focus.
 - English color pick announcements now give the foreground or background, the hex code, “selected,” and the contrast ratio in that order.
 - **Ctrl+Shift+Arrow** moves one cell at a time from the Grid center without changing the colors. The green outline follows focus.
