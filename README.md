@@ -102,8 +102,8 @@ button when closing. Tab and Shift+Tab continue through the normal focus order.
 In the Grid panel and the color refinement panel's color presets, the arrow keys
 move between swatches, Home and End jump to the start or end of a row, and
 Ctrl+Home or Ctrl+End jump to the first or last swatch. In the Grid panel,
-Ctrl+Shift with an arrow also moves one cell in that direction and previews it.
-That shortcut focuses the grid first, so it works when focus is on another control.
+Ctrl+Shift with an arrow previews the tile immediately next to the center in that direction.
+This works whenever the Grid panel is open and leaves keyboard focus in place.
 The refinement sliders change by one step with the arrow keys.
 
 The Windows app draws a circular magnification lens around the pointer while
@@ -127,7 +127,7 @@ Magnifier if the lens cannot start.
 | Ctrl+Shift+P | Toggle Preview |
 | Ctrl+Shift+H | Toggle Harmony |
 | Ctrl+Shift+G | Toggle Grid |
-| Ctrl+Shift+Arrow | In the Grid panel, focus the grid, move one cell that way, and preview it |
+| Ctrl+Shift+Arrow | With Grid open, preview the tile next to the center in that direction |
 | Ctrl+Shift+M | Toggle My Colors |
 | Ctrl+Shift+A | Toggle Settings |
 | Ctrl+Shift+1, 2, or 3 | Toggle the corresponding Harmony color group while Harmony is open |
