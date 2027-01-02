@@ -134,6 +134,8 @@ Magnifier if the lens cannot start.
 | Ctrl+Shift+F | Select the foreground color |
 | Ctrl+Shift+B | Select the background color |
 | Ctrl+Shift+S | Focus the swap foreground/background button |
+| Ctrl+Shift+U | Undo the last color change in Pick |
+| Ctrl+Shift+R | Redo the last undone color change in Pick |
 
 ## Languages
 
