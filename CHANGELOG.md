@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.7.0 - 2027-01-02
+
+### Improved
+
+- In Pick, press **Ctrl+Shift+U** to undo a color change or **Ctrl+Shift+R** to redo it. Hold **Ctrl** to see the available shortcuts.
+- Keyboard labels in Settings and Help now match the surrounding text in all ten languages.
+
 ## 2.6.0 - 2027-01-01
 
 ### Improved
